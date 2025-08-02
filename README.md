@@ -16,8 +16,12 @@ USERNAME="email.address@example.com"
 PASSWORD="Your Beautiful Password"
 ```
 
-Currently this script does not support Two Factor Authentication. If you have Two Factor Authentication enabled for your one.com account,
-you will need to disable it prior to using this script.
+This script SHOULD support 2fa with google authenticator, but it requires your OTP secret.
+```python
+# OPTIONAL, FOR 2FA
+OTPKEY="Your OTP secret"
+
+```
 
 ### Domain
 Since you can have multiple domains on one account you need to specify which domain's DNS records you want to edit.
@@ -38,9 +42,7 @@ SUBDOMAINS = ["myddns",""]
 # myddns.example.com AND example.com will point to the chosen IP address
 ```
 
-Note that the script is not capable of creating new DNS records.
-
-It can only edit existing ones.
+If the record doesn't exist, it will not be added, unless you add the -a flag
 
 ### IP Address
 The `IP` option allows you to specify the IP Address you want your DNS records pointing to.
@@ -48,11 +50,9 @@ The `IP` option allows you to specify the IP Address you want your DNS records p
 You can
 - directly specify an IP Address in the script (`'127.0.0.1'`, `'1.1.1.1'`, ...)
 - have the script automatically detect your public IP Address through [ipify](https://www.ipify.org) (`'AUTO'`)
-- define an IP Address using command-line arguments (`'ARG'`, execute like `python3 one_com_ddns.py 127.0.0.1`)
 ```python
 IP='127.0.0.1'
 IP='AUTO'
-IP='ARG'
 ```
 
 ### IP Change Detection
