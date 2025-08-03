@@ -1,3 +1,5 @@
+dnspython
+pyotp
+python-dotenv
 requests
 tldextract
-dnspython
